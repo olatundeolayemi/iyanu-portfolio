@@ -476,3 +476,24 @@ export const contactLinks: ContactLink[] = [
   },
   { platform: "youtube", label: "YouTube", href: YOUTUBE_URL },
 ];
+
+export const coreValues: { icon: string; title: string; desc: string }[] = [
+  { icon: "💡", title: "Simplicity", desc: "Clear, focused solutions that users love" },
+  { icon: "🤝", title: "Collaboration", desc: "Team-first mindset, building together" },
+  { icon: "📈", title: "Growth", desc: "Continuous learning and improvement" },
+  { icon: "🔐", title: "Responsibility", desc: "Secure code, data protection, quality" },
+];
+
+export const impactHighlights: string[] = [
+  "Delivered 3+ portfolio-backed product experiences spanning dashboard, learning, and workflow-focused interfaces for business and user-facing use cases.",
+  "Used AI-assisted delivery workflows to speed up planning, scaffolding, debugging, and iteration by an estimated 40% to 60% across frontend implementation tasks.",
+  "Built interfaces and frontend systems designed around authenticated flows, reusable components, API-driven screens, and admin-style dashboards.",
+  "Developed products and designs structured for 100+ to 500+ user scale scenarios including dashboards, content workflows, learning flows, and business operations interfaces.",
+];
+
+export const impactStats: Stat[] = [
+  { value: "100+", label: "Students Mentored" },
+  { value: "30+", label: "University Admissions" },
+  { value: "1,000+", label: "Tutorial Hours" },
+  { value: "6+", label: "Years Teaching" },
+];
