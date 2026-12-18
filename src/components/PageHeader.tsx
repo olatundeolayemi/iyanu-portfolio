@@ -9,7 +9,7 @@ export function PageHeader({ eyebrow, title, children }: { eyebrow: string; titl
           ← Home
         </Link>
         <p className="mt-6 text-xs font-semibold uppercase tracking-[0.25em] text-lime">{eyebrow}</p>
-        <h1 className="mt-3 font-display text-5xl font-semibold tracking-tight md:text-7xl">{title}</h1>
+        <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl md:text-7xl">{title}</h1>
         {children && <div className="mt-5 max-w-2xl text-paper/65">{children}</div>}
       </Reveal>
     </header>

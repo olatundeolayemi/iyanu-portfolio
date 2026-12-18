@@ -66,7 +66,7 @@ export function Navbar() {
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 bg-ink pt-24 md:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto bg-ink pt-24 md:hidden"
           >
             <ul className="flex flex-col gap-2 px-6">
               {navigation.map((n, i) => (
@@ -79,7 +79,7 @@ export function Navbar() {
                   <Link
                     href={n.href}
                     onClick={() => setOpen(false)}
-                    className="block border-b border-white/10 py-4 font-display text-4xl font-semibold tracking-tight"
+                    className="block border-b border-white/10 py-3 font-display text-3xl font-semibold tracking-tight"
                   >
                     {n.label}
                   </Link>

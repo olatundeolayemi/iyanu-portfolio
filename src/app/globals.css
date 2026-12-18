@@ -79,3 +79,7 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+@media print {
+  article, article * { color: black !important; }
+  article a { color: black !important; text-decoration: underline; }
+}

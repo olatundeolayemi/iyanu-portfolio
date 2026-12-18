@@ -20,7 +20,7 @@ export function Hero() {
             </p>
           </Reveal>
 
-          <h1 className="font-display text-5xl font-semibold leading-[1.02] tracking-tight md:text-7xl">
+          <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-7xl">
             <SplitText text="I turn messy early ideas into" />
             <br />
             <span className="relative inline-block">
@@ -68,7 +68,7 @@ export function Hero() {
               transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
             />
             <motion.div
-              className="absolute -inset-4 rounded-full border border-cyan/25"
+              className="absolute -inset-2 sm:-inset-4 rounded-full border border-cyan/25"
               animate={{ rotate: -360 }}
               transition={{ duration: 55, repeat: Infinity, ease: "linear" }}
             />
