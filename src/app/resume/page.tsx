@@ -16,7 +16,7 @@ export default function ResumePage() {
       </div>
 
       <article className="space-y-8 text-paper">
-        <header className="border-b border-white/10 pb-6">
+        <header className="break-words border-b border-white/10 pb-6">
           <h1 className="font-display text-4xl font-semibold tracking-tight">{profile.fullName}</h1>
           <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-lime">{profile.headline}</p>
           <p className="mt-3 text-sm text-paper/65">

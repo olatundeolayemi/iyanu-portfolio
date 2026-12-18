@@ -5,6 +5,7 @@ import { CoreValues } from "@/components/sections/CoreValues";
 import { Experience } from "@/components/sections/Experience";
 import { ProjectsPreview } from "@/components/sections/ProjectsPreview";
 import { ImpactTeaser } from "@/components/sections/ImpactTeaser";
+import { Now } from "@/components/sections/Now";
 import { Contact } from "@/components/sections/Contact";
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
       <Experience />
       <ProjectsPreview />
       <ImpactTeaser />
+      <Now />
       <Contact />
     </>
   );

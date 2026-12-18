@@ -102,24 +102,57 @@ export const projects = [
     blurb:
       "Built a structured admin dashboard replica with user management views, reusable UI sections, filtering patterns, and state-aware data presentation, simulating workflows suitable for 500+ user records and dashboard-heavy product use cases.",
     tags: ["React", "TypeScript", "Dashboard"],
-    href: "https://v0-olatundeiyanu.vercel.app/work",
-    image: "/images/hbb.png",
+    href: "https://olatunde-iyanuoluwa-olayemi-lendsqr-fe-test.vercel.app/",
+    image: "/images/lendsqr.JPG",
+    problem:
+      "Admin dashboards for fintech products drown under 500+ user records with no way to filter, sort, or trust what you're seeing. I wanted to rebuild the exact friction of Lendsqr's user-management flow so I could practice the parts that are hard — pagination that doesn't break state, filter chips that compose, and detail views that load without flicker.",
+    approach:
+      "I structured the app around a URL-driven filter state so filters survive refresh and share, and used a small reducer to keep pagination, search, and chip state in sync. Every table row was memoised per row id so re-filters don't re-render unrelated rows. Reusable UI primitives (StatCard, UserRow, FilterChip) were extracted before the second screen was built — not after.",
+    hardPart:
+      "The hardest bug was state drift between the URL and the table when the user paginated while a filter was mid-debounce. The fix was to move filter changes to a single reducer action that resets pagination atomically, then re-derive the URL with replaceState instead of pushState so back-button navigation wasn't polluted.",
+    result:
+      "Live at https://olatunde-iyanuoluwa-olayemi-lendsqr-fe-test.vercel.app/ — the dashboard renders 500 mock users with per-row state, URL-shareable filters, and no layout shift during filter changes.",
+    different:
+      "If I rebuilt it today, I'd colocate the URL sync in a single custom hook (useFilterState) instead of a reducer plus effect, and add optimistic row expansion so detail panels feel instant instead of waiting on the mock fetch.",
+    relatedPost: "react-query",
   },
   {
     title: "TrueMinds Frontend Deliverable",
     blurb:
       "Developed a polished frontend deliverable with reusable modules, responsive layouts, and a maintainable component structure for a workflow-driven product experience, using AI-assisted planning and iteration to reduce development friction.",
     tags: ["Next.js", "Tailwind", "UI Systems"],
-    href: "https://v0-olatundeiyanu.vercel.app/work",
-    image: "/images/iyanu.png",
+    href: "https://trueminds-frontend-deliverable-olatunde-olayemi.vercel.app/",
+    image: "/images/truemind.png",
+    problem:
+      "The client needed a marketing-grade frontend that still felt like a product, not a brochure. Their existing pages were copy-heavy with no clear visual hierarchy, and the team had no shared component vocabulary — every screen was bespoke.",
+    approach:
+      "I started by extracting the component primitives the design would need (Button, Section, Card, Headline, Badge, FormField) and only then built the screens. Layouts were built with a strict 12-column mental model, and every heading was sized from one scale so the page had vertical rhythm without me eyeballing line heights.",
+    hardPart:
+      "The difficult part was resisting the urge to over-engineer. I kept the data layer trivial — no state management library, no fetching abstraction — because the page didn't need them. The discipline was saying no to patterns that looked impressive but added weight.",
+    result:
+      "Live at https://trueminds-frontend-deliverable-olatunde-olayemi.vercel.app/ — a fully responsive marketing-and-product hybrid deliverable that ships as pure static HTML/CSS with no client-side JavaScript beyond a couple of micro-interactions.",
+    different:
+      "I'd add a tokens file (spacing, type scale, color) so the client's team could extend the system after handoff. Right now the design lives in Tailwind classes spread across components — good for me, harder for whoever inherits it.",
+    relatedPost: "tailwind-tips",
   },
   {
     title: "Team Papa LMS Style Platform",
     blurb:
       "Implemented a learning platform style interface combining dashboard structure, content organization, and stateful user interactions, with frontend patterns applicable to products serving 100+ learners or internal users.",
     tags: ["React", "LMS", "State"],
-    href: "https://v0-olatundeiyanu.vercel.app/work",
-    image: "/images/skm.png",
+    href: "https://team-papa-frontend-march-1.vercel.app",
+    image: "/images/Team.png",
+    problem:
+      "Learning platforms break when they try to be everything: course catalog, dashboard, content player, and progress tracker at once. I wanted to build a lean LMS frontend that made the primary action — 'keep learning' — obvious on every screen.",
+    approach:
+      "I organised the app around three durable entities (course, lesson, progress) and let every screen derive from those, rather than building per-screen state. Content was rendered through a single card component with a variant prop, and progress was stored via a lightweight context so any screen could read it without prop-drilling.",
+    hardPart:
+      "The tricky part was the lesson player — keeping the sidebar in sync with the current lesson while the user navigated with browser back/forward. I fixed it by making the active lesson a URL segment rather than local state, so history navigation and player state stayed aligned.",
+    result:
+      "Live at https://team-papa-frontend-march-1.vercel.app — a stateful LMS style interface that holds its layout at 100+ learner scenarios without state desync between the sidebar and player.",
+    different:
+      "I'd add a real progress persistence layer (localStorage or a thin API) so learners don't lose position on refresh — the current build resets progress per session, which is fine for a portfolio but not for production.",
+    relatedPost: "nextjs-16",
   },
 ];
 
@@ -141,7 +174,8 @@ export const impact = [
     role: "Founder & Lead Tutor",
     location: "Lagos, Nigeria",
     period: "2019 – Present",
-    logo: "/images/skm.png",
+    logo: "/images/y-squared.png",
+    heroImage: "/images/tutorial.png",
     description:
       "Y-Squared Tutorials is an academic initiative I founded to help secondary school students master Mathematics, Chemistry, and Biology. Although not tech-based, this work sharpened my ability to teach, mentor, and communicate complex ideas clearly.",
     highlights: [
@@ -207,3 +241,13 @@ export const contactLinks = [
   { label: "GitHub", href: "https://github.com/olatundeolayemi", desc: "See the code" },
   { label: "Gmail", href: "mailto:olayemiiyanu193@gmail.com", desc: "Send an email" },
 ];
+
+export const now = {
+  heading: "Now",
+  items: [
+    { label: "Building", value: "A Next.js dashboard with streaming AI responses and per-row optimistic updates." },
+    { label: "Learning", value: "Server Actions boundaries and the trade-offs between RSC payload size and client interactivity." },
+    { label: "Reading", value: "Designing Data-Intensive Applications — slowly, with a notebook." },
+    { label: "Open to", value: "Frontend or full-stack roles where the problems are still a bit fuzzy." },
+  ],
+};
