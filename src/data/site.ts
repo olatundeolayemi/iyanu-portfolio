@@ -103,7 +103,7 @@ export const projects = [
       "Built a structured admin dashboard replica with user management views, reusable UI sections, filtering patterns, and state-aware data presentation, simulating workflows suitable for 500+ user records and dashboard-heavy product use cases.",
     tags: ["React", "TypeScript", "Dashboard"],
     href: "https://olatunde-iyanuoluwa-olayemi-lendsqr-fe-test.vercel.app/",
-    image: "/images/lendsqr.JPG",
+    image: "/images/lendsqr.png",
     problem:
       "Admin dashboards for fintech products drown under 500+ user records with no way to filter, sort, or trust what you're seeing. I wanted to rebuild the exact friction of Lendsqr's user-management flow so I could practice the parts that are hard — pagination that doesn't break state, filter chips that compose, and detail views that load without flicker.",
     approach:
