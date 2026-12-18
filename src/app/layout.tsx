@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${bricolage.variable} ${inter.variable}`}>
-      <body className="grain font-body">
+      <body className="grain font-body" suppressHydrationWarning>
         <SmoothScroll>
           <Cursor />
           <Navbar />
