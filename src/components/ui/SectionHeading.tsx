@@ -1,19 +1,13 @@
 import { Reveal } from "./Reveal";
 
-export interface SectionHeadingProps {
-  eyebrow?: string;
-  title: string;
-  className?: string;
-}
-
-export function SectionHeading({ eyebrow, title, className }: SectionHeadingProps) {
+export function SectionHeading({ eyebrow, title, className = "" }: { eyebrow?: string; title: string; className?: string }) {
   return (
     <Reveal className={className}>
-      {eyebrow ? (
-        <p className="mb-4 text-xs font-medium uppercase tracking-widest text-lime">{eyebrow}</p>
-      ) : null}
-      <h2 className="font-display text-4xl font-semibold tracking-tight md:text-6xl">{title}</h2>
-      <span className="mt-6 block h-1 w-20 rounded-full bg-lime" aria-hidden="true" />
+      {eyebrow && <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-lime">{eyebrow}</p>}
+      <h2 className="font-display text-4xl font-semibold tracking-tight text-paper md:text-6xl">
+        {title}
+        <span className="mt-2 block h-1 w-20 rounded-full bg-lime" />
+      </h2>
     </Reveal>
   );
 }

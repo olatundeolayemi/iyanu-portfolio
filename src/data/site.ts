@@ -1,499 +1,209 @@
-export interface Profile {
-  name: string;
-  role: string;
-  location: string;
-  email: string;
-  image: string;
-  tagline: string;
-  bio: string;
-  quote: string;
-  portfolio: { home: string; work: string; impact: string; blog: string };
-}
-
-export interface NavItem {
-  label: string;
-  href: string;
-}
-
-export interface Stat {
-  value: string;
-  label: string;
-}
-
-export interface Experience {
-  role: string;
-  organization: string;
-  start: string;
-  end: string;
-  highlights: string[];
-}
-
-export interface Project {
-  title: string;
-  description: string;
-  stack: string[];
-  featured: boolean;
-  role?: string;
-  problem?: string;
-  features?: string[];
-  image?: string;
-  liveUrl?: string;
-  codeUrl?: string;
-}
-
-export interface SkillGroup {
-  category: string;
-  items: string[];
-}
-
-export interface Education {
-  qualification: string;
-  institution: string;
-  start: string;
-  end: string;
-  details?: string[];
-}
-
-export interface Certification {
-  title: string;
-  year: string;
-}
-
-export interface Impact {
-  title: string;
-  role: string;
-  location: string;
-  period: string;
-  description: string;
-  highlights: string[];
-  focusAreas: string[];
-  quote: string;
-  outcome: string;
-  image?: string;
-  videoUrl?: string;
-}
-
-export interface BlogPost {
-  slug: string;
-  title: string;
-  excerpt: string;
-  /** ISO 8601 date (YYYY-MM-DD). */
-  date: string;
-  tags: string[];
-  url: string;
-}
-
-export type ContactPlatform =
-  | "whatsapp"
-  | "linkedin"
-  | "github"
-  | "email"
-  | "youtube";
-
-export interface ContactLink {
-  platform: ContactPlatform;
-  label: string;
-  href: string;
-}
-
-const PORTFOLIO_URL = "https://v0-olatundeiyanu.vercel.app";
-const GITHUB_URL = "https://github.com/olatundeolayemi";
-const LINKEDIN_URL = "http://linkedin.com/in/olatunde-olayemi";
-const YOUTUBE_URL = "https://youtu.be/pZRK0jCDuDM?si=EmIzoraw2p4ZWhS2";
-
-export const profile: Profile = {
+export const profile = {
   name: "Iyanu Olayemi",
+  fullName: "Olatunde Olayemi",
   role: "Full-Stack Developer & Educator",
+  headline: "Frontend Engineer • AI-Assisted Product Builder • Full Stack Exposure",
   location: "Lagos, Nigeria",
+  phone: "+234 811 814 7015",
+  whatsapp: "+234 704 866 9680",
   email: "olayemiiyanu006@gmail.com",
-  image: "/images/iyanu.png",
-  tagline:
-    "A full-stack software developer who enjoys turning complex challenges into simple, intuitive, and scalable software solutions.",
-  bio: "With a background in Chemistry and a strong foundation in JavaScript/TypeScript, I bridge logic and creativity to build seamless digital experiences. I specialize in developing full-featured web applications using React, Next.js, Node.js, and PostgreSQL, focusing on clean code, responsive UIs, and maintainable backend systems.",
-  quote:
-    "Technology should empower, not overwhelm. My goal is to build solutions that do exactly that.",
-  portfolio: {
-    home: PORTFOLIO_URL,
-    work: `${PORTFOLIO_URL}/work`,
-    impact: `${PORTFOLIO_URL}/impact`,
-    blog: `${PORTFOLIO_URL}/blog`,
-  },
+  portfolio: "https://v0-olatundeiyanu.vercel.app",
+  github: "https://github.com/olatundeolayemi",
+  linkedin: "http://linkedin.com/in/olatunde-olayemi",
+  summary:
+    "Product-minded Frontend Engineer with 4 years of experience building responsive web applications, dashboards, workflow-driven products, and user-facing interfaces across entertainment, education, and business operations. Strong in React, Next.js, TypeScript, and modern frontend architecture, with backend exposure across Node.js, NestJS, REST APIs, authentication, and database-backed features. Experienced in leveraging an AI-assisted engineering workflow (Claude, ChatGPT) for implementation planning, component scaffolding, debugging, refactoring, and code understanding, while maintaining total ownership of architecture, code quality, and final product decisions.",
+  shortBio:
+    "I turn messy early ideas into products people can actually use. Four years shipping dashboards, workflow tools, and interfaces across entertainment, education, and business operations.",
+  portrait: "/images/iyanu.png",
 };
 
-export const navigation: NavItem[] = [
-  { label: "About", href: "/about" },
-  { label: "Experience", href: "/experience" },
+export const navigation = [
+  { label: "About", href: "/#about" },
+  { label: "Experience", href: "/#experience" },
   { label: "Work", href: "/work" },
   { label: "Blog", href: "/blog" },
   { label: "Impact", href: "/impact" },
   { label: "Resume", href: "/resume" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact", href: "/#contact" },
 ];
 
-export const stats: Stat[] = [
-  { value: "100+", label: "Students Mentored" },
-  { value: "30+", label: "University Admissions" },
-  { value: "1,000+", label: "Tutorial Hours" },
-  { value: "6+", label: "Years Teaching" },
+export const stats = [
+  { value: "4+", label: "Years building" },
+  { value: "100+", label: "Students mentored" },
+  { value: "30+", label: "University admissions" },
+  { value: "1,000+", label: "Tutorial hours" },
 ];
 
-export const experience: Experience[] = [
-  {
-    role: "Software Engineer Intern",
-    organization: "Self-Directed Projects",
-    start: "July 2023",
-    end: "January 2025",
-    highlights: [
-      "Built a scalable backend API using Node.js and NestJS, reducing inefficiencies by 30%",
-      "Designed a responsive dashboard with React.js, enhancing user engagement by 25%",
-      "Developed a secured multi-user authentication system with role-based access",
-    ],
-  },
-  {
-    role: "Intern Analytical Chemist",
-    organization: "Central Research and Reference Laboratory",
-    start: "April 2021",
-    end: "November 2022",
-    highlights: [
-      "Conducted chemical analysis on 60+ raw materials monthly, achieving 100% ISO compliance",
-      "Operated advanced equipment: UV-Vis Spectrophotometer, Atomic Absorption Spectrophotometer",
-      "Prepared 25+ detailed reports, streamlining compliance audits by 20%",
-    ],
-  },
-  {
-    role: "Education Tutor",
-    organization: "Educationist Nigeria",
-    start: "November 2019",
-    end: "August 2024",
-    highlights: [
-      "Coached UTME prospective students with 89% success rate in JAMB exams",
-      "Delivered tutoring for A-levels and IGCSE with 92% placement rate in top universities",
-      "Provided Direct Entry coaching with 86% success rate",
-    ],
-  },
-];
-
-export const projects: Project[] = [
-  {
-    title: "LOSODE",
-    role: "Full-Stack Developer",
-    problem:
-      "Underrepresented African fashion entrepreneurs lack tools and global market access",
-    description:
-      "A tech-enabled marketplace empowering local designers with tools for global reach while promoting sustainable practices and African heritage. Dismantles industry barriers by connecting traditional African styles with contemporary global trends.",
-    stack: ["Next.js", "React", "Tailwind CSS"],
-    featured: true,
-    liveUrl: "https://losode-home-homepage.vercel.app/",
-    codeUrl: `${GITHUB_URL}/losode-home-homepage`,
-  },
-  {
-    title: "Saint Community Reporting App",
-    role: "Full-Stack Developer",
-    problem: "Manual reporting was time-consuming and disorganized",
-    description:
-      "A robust reporting system for church activities (daily, weekly, monthly), study groups, and attendance—admin can monitor metrics in real-time",
-    features: [
-      "Role-based access control",
-      "PDF report generation",
-      "Offline support",
-      "Secure authentication (JWT)",
-      "Backup & restore system",
-    ],
-    stack: ["React", "NestJS", "PostgreSQL", "Tailwind"],
-    featured: true,
-    liveUrl: "https://pako-obadiah-report.vercel.app/",
-    codeUrl: `${GITHUB_URL}/saint-community-app`,
-  },
-  {
-    title: "HBB.Chat",
-    role: "Full-Stack Developer",
-    problem: "Need for seamless real-time communication",
-    description:
-      "A fully functional messaging app with live group chat, typing indicators, and file sharing",
-    features: [
-      "Live group chat",
-      "Typing indicators",
-      "File sharing support",
-      "Express + Socket.io server",
-    ],
-    stack: ["React", "Node.js", "Express", "WebSocket", "Socket.io"],
-    featured: true,
-    image: "/images/hbb.png",
-  },
-  {
-    title: "E-Commerce Backend System",
-    description:
-      "Developed backend architecture with Node.js and PostgreSQL supporting 200+ users",
-    stack: ["Node.js", "PostgreSQL"],
-    featured: false,
-  },
-  {
-    title: "Inventory Management App",
-    description:
-      "Built web app using React.js and NestJS, improving inventory accuracy by 40%",
-    stack: ["React", "NestJS"],
-    featured: false,
-  },
-  {
-    title: "Laboratory Quality Analysis",
-    description:
-      "Developed novel chemical analysis methodology reducing analysis time by 15% and improving accuracy by 10%",
-    stack: [],
-    featured: false,
-  },
-];
-
-export const skills: SkillGroup[] = [
-  {
-    category: "Programming Languages",
-    items: ["Python", "JavaScript", "Java", "TypeScript"],
-  },
-  {
-    category: "Frontend",
-    items: ["React", "Next.js", "HTML5", "CSS3", "Tailwind CSS"],
-  },
-  {
-    category: "Backend",
-    items: ["Node.js", "Express.js", "NestJS", "TypeScript"],
-  },
-  {
-    category: "Databases & DevOps",
-    items: ["PostgreSQL", "MongoDB", "Docker", "Kubernetes", "Git"],
-  },
-  {
-    category: "Chemical Analysis",
-    items: [
-      "UV-Vis Spectroscopy",
-      "Atomic Absorption Spectroscopy",
-      "Chromatography",
-      "Solid Phase Extraction",
-    ],
-  },
-  {
-    category: "Quality Assurance",
-    items: [
-      "ISO Compliance",
-      "Quality Control Processes",
-      "Environmental Waste Reduction",
-      "Laboratory Safety",
-    ],
-  },
-  {
-    category: "Soft Skills",
-    items: [
-      "Technical Documentation",
-      "Cross-functional Collaboration",
-      "Agile/Scrum Practices",
-      "Mentorship & Knowledge Sharing",
-    ],
-  },
-];
-
-export const education: Education[] = [
-  {
-    qualification: "B.Sc. Pure and Applied Chemistry",
-    institution: "University of Lagos, Nigeria",
-    start: "January 2020",
-    end: "July 2024",
-    details: [
-      "CGPA: 4.24/5.00",
-      "Participated in Prof. Alo Organic Chemistry Competition (2021)",
-    ],
-  },
-  {
-    qualification: "Diploma in Pharmacy",
-    institution: "University of Lagos, Nigeria",
-    start: "September 2018",
-    end: "June 2019",
-  },
-];
-
-export const certifications: Certification[] = [
-  { title: "Prof. Alo Organic Chemistry Competition", year: "2021" },
-];
-
-export const impact: Impact[] = [
-  {
-    title: "Y-Squared Tutorials",
-    role: "Founder & Lead Tutor",
-    location: "Lagos, Nigeria",
-    period: "2019 – Present",
-    description:
-      "Y-Squared Tutorials is an academic initiative I founded to help secondary school students master Mathematics, Chemistry, and Biology. Although not tech-based, this work sharpened my ability to teach, mentor, and communicate complex ideas clearly.",
-    highlights: [
-      "100+ students mentored",
-      "30+ students gained admission into Nigerian universities (Medicine, Engineering, and Science)",
-      "Conducted 1-on-1 and group tutorials weekly for 6+ years",
-      "Created custom revision notes, WAEC/UTME strategies, and exam prep drills",
-    ],
-    focusAreas: [
-      "Mathematics",
-      "Chemistry",
-      "Biology",
-      "WAEC Prep",
-      "UTME Prep",
-    ],
-    quote:
-      "Y-Squared wasn't just about academics — it was about helping young people believe in their potential.",
-    outcome:
-      "Transforming academic performance and building confidence in STEM subjects",
-  },
-  {
-    title: "Street Kids Matter",
-    role: "Academic Tutor",
-    location: "Nigeria (Non-Governmental Organization)",
-    period: "Present",
-    description:
-      "Street Kids Matter (SKM) is a highly respected NGO dedicated to educating street-involved children. I work as an academic tutor, focusing on rebuilding academic confidence through storytelling and visual aids in basic sciences. My focus is on helping these children become academically ready for school, ensuring they don't fall behind even with their challenging circumstances. This work is under the guidance and leadership of Mrs. Ajibola Malakiu.",
-    highlights: [
-      "Simplified science concepts for underprivileged youth",
-      "Used sketches, charts, and analogies to overcome educational gaps",
-      "Built trust and engagement in safe learning environments",
-      "Helped children transition from fear to curiosity in learning",
-    ],
-    focusAreas: [
-      "Mathematics",
-      "English",
-      "History",
-      "Languages",
-      "National Development",
-      "Basic Sciences",
-    ],
-    quote:
-      "Teaching here reminded me that education is not a privilege — it's a lifeline.",
-    outcome:
-      "Providing hope and educational opportunities to street-involved children, under the guidance of Mrs. Ajibola Malakiu",
-    image: "/images/skm.png",
-    videoUrl: YOUTUBE_URL,
-  },
-];
-
-/** Newest first. */
-export const blogPosts: BlogPost[] = [
-  {
-    slug: "react-performance-tips",
-    title: "Best Practices for React Performance",
-    excerpt:
-      "Learn how to optimize your React applications for better speed and user experience.",
-    date: "2026-01-10",
-    tags: ["React", "Performance", "JavaScript"],
-  },
-  {
-    slug: "web-accessibility-guide",
-    title: "Building Accessible Web Applications",
-    excerpt:
-      "A comprehensive guide to creating inclusive and accessible web experiences for all users.",
-    date: "2026-01-02",
-    tags: ["Accessibility", "Web Development", "Best Practices"],
-  },
-  {
-    slug: "getting-started-with-nextjs",
-    title: "Getting Started with Next.js 16",
-    excerpt:
-      "Explore the latest features and improvements in Next.js 16 for modern web development.",
-    date: "2026-01-01",
-    tags: ["Next.js", "React", "Web Development"],
-  },
-  {
-    slug: "from-chemical-reactions-to-code",
-    title:
-      "From Chemical Reactions to Code: How Night Practice Changed My Life",
-    excerpt:
-      "How my background in Chemistry shaped my discipline as a developer, and why late-night coding sessions became my path to growth.",
-    date: "2025-06-15",
-    tags: ["Personal Journey", "Career Transition", "Learning"],
-  },
-  {
-    slug: "solving-real-problems-in-nigeria",
-    title: "Solving Real Problems in Nigeria with Code — One App at a Time",
-    excerpt:
-      "How software development is quietly transforming lives across Nigeria, from healthcare and education to transportation.",
-    date: "2025-06-14",
-    tags: ["Social Impact", "Nigeria", "Tech for Good"],
-  },
-  {
-    slug: "beyond-code-teaching-mentoring",
-    title:
-      "Beyond Code — Teaching, Mentoring, and Nurturing Young Minds in Science",
-    excerpt:
-      "How teaching science shaped my approach to development and why mentorship remains a core part of my journey.",
-    date: "2025-06-13",
-    tags: ["Education", "Mentorship", "Teaching"],
-  },
-  {
-    slug: "why-i-still-teach",
-    title:
-      "Why I Still Teach: Building Young Scientists and Empowering the Streets",
-    excerpt:
-      "My journey through Y-Squared Tutorials and Street Kids Matter, and why teaching remains central to who I am.",
-    date: "2025-06-05",
-    tags: ["Mentorship", "Education", "Impact"],
-  },
-  {
-    slug: "understanding-react-query",
-    title: "Understanding React Query in 10 Minutes",
-    excerpt:
-      "A beginner-friendly breakdown of React Query and how it simplifies data fetching in modern React applications.",
-    date: "2025-05-20",
-    tags: ["Frontend", "React", "Data Fetching"],
-  },
-  {
-    slug: "deploying-nodejs-on-render",
-    title: "Deploying a Node.js App on Render",
-    excerpt:
-      "Step-by-step guide to deploying your Node.js application on Render from local development to production.",
-    date: "2025-05-15",
-    tags: ["Deployment", "Node.js", "DevOps"],
-  },
-  {
-    slug: "tailwind-css-tips",
-    title: "Tailwind CSS Tips You Might Not Know",
-    excerpt:
-      "Practical tricks and lesser-known features to level up your Tailwind CSS usage and write cleaner, faster styles.",
-    date: "2025-05-10",
-    tags: ["UI/UX", "CSS", "Productivity"],
-  },
-].map((post) => ({ ...post, url: `${PORTFOLIO_URL}/blog/${post.slug}` }));
-
-export const socials: ContactLink[] = [
-  { platform: "github", label: "GitHub", href: GITHUB_URL },
-  { platform: "linkedin", label: "LinkedIn", href: LINKEDIN_URL },
-  { platform: "youtube", label: "YouTube", href: YOUTUBE_URL },
-];
-
-export const contactLinks: ContactLink[] = [
-  {
-    platform: "whatsapp",
-    label: "WhatsApp",
-    href: "https://wa.me/2347048669680",
-  },
-  { platform: "linkedin", label: "LinkedIn", href: LINKEDIN_URL },
-  { platform: "github", label: "GitHub", href: GITHUB_URL },
-  {
-    platform: "email",
-    label: "Email",
-    href: "mailto:olayemiiyanu193@gmail.com",
-  },
-  { platform: "youtube", label: "YouTube", href: YOUTUBE_URL },
-];
-
-export const coreValues: { icon: string; title: string; desc: string }[] = [
+export const coreValues = [
   { icon: "💡", title: "Simplicity", desc: "Clear, focused solutions that users love" },
   { icon: "🤝", title: "Collaboration", desc: "Team-first mindset, building together" },
   { icon: "📈", title: "Growth", desc: "Continuous learning and improvement" },
   { icon: "🔐", title: "Responsibility", desc: "Secure code, data protection, quality" },
 ];
 
-export const impactHighlights: string[] = [
+export const skills = {
+  Frontend: ["React.js", "Next.js", "TypeScript", "JavaScript ES6+", "HTML5", "CSS3", "Tailwind CSS", "Responsive design", "Dashboard interfaces"],
+  "State & UI": ["React Query", "Redux", "Context API", "Reusable component systems", "Form handling", "Loading & error states"],
+  "Backend & APIs": ["Node.js", "Express.js", "NestJS", "REST APIs", "JWT authentication", "Role-based access control"],
+  "Data & Tools": ["PostgreSQL", "MongoDB", "Git", "GitHub", "Docker", "Figma", "Vercel"],
+  "AI-Assisted Engineering": ["Claude", "ChatGPT", "AI coding agents", "Prompt-guided scaffolding", "Implementation planning", "Bug investigation", "Code review", "Refactoring", "Rapid prototyping"],
+};
+
+export const experience = [
+  {
+    role: "Freelance Frontend / Full Stack Developer",
+    org: "Remote",
+    period: "Jan 2025 – Present",
+    points: [
+      "Build client-facing web apps, internal dashboards, and frontend deliverables across multiple business use cases using React, Next.js, TypeScript, and API integrations.",
+      "Translate business requirements and design references into reusable component systems, responsive layouts, clear user flows, and maintainable frontend architecture, improving delivery consistency by an estimated 35%.",
+      "Apply AI-assisted workflows during planning, debugging, implementation support, and code refinement to accelerate feature delivery by an estimated 40% while maintaining absolute ownership of the final shipped codebase.",
+    ],
+  },
+  {
+    role: "QEOHS Analyst (Contract)",
+    org: "Leitung Gate Ltd — Lagos, Nigeria",
+    period: "Nov 2024 – Apr 2025",
+    points: [
+      "Supported the digitization of internal reporting and process documentation workflows, improving accessibility and organization of operational records and reducing manual process friction by an estimated 25%.",
+    ],
+  },
+  {
+    role: "Frontend Developer (Contract)",
+    org: "HBB.Chat — Remote",
+    period: "Jan 2023 – Jan 2025",
+    points: [
+      "Contributed to an entertainment-focused product centered on streamer and fan engagement, gifting-style interactions, and participation flows for a community-driven app experience.",
+      "Built responsive user-facing and dashboard interfaces in React, focusing on usability, authenticated flows, state-driven interactions, and product consistency across screens for engagement workflows designed around 100+ active user scenarios.",
+      "Integrated backend-connected features and role-aware UI behavior to support engagement workflows and monetization-oriented product interactions, using AI-assisted review and debugging to speed up UI iteration by an estimated 30%.",
+    ],
+  },
+  {
+    role: "Frontend / Product Development Contributions",
+    org: "Hiofu — Remote (Project-Based)",
+    period: "2022 – 2023",
+    points: [
+      "Supported frontend product delivery and implementation across web application features, contributing to interface development, product workflows, and overall user experience execution.",
+      "Worked within product requirements to translate ideas into functional UI flows, reusable components, and API-connected frontend experiences, helping move concepts into working interfaces faster through AI-assisted implementation support.",
+    ],
+  },
+];
+
+export const impactHighlights = [
   "Delivered 3+ portfolio-backed product experiences spanning dashboard, learning, and workflow-focused interfaces for business and user-facing use cases.",
   "Used AI-assisted delivery workflows to speed up planning, scaffolding, debugging, and iteration by an estimated 40% to 60% across frontend implementation tasks.",
   "Built interfaces and frontend systems designed around authenticated flows, reusable components, API-driven screens, and admin-style dashboards.",
   "Developed products and designs structured for 100+ to 500+ user scale scenarios including dashboards, content workflows, learning flows, and business operations interfaces.",
 ];
 
-export const impactStats: Stat[] = [
+export const projects = [
+  {
+    title: "Lendsqr Dashboard Replica",
+    blurb:
+      "Built a structured admin dashboard replica with user management views, reusable UI sections, filtering patterns, and state-aware data presentation, simulating workflows suitable for 500+ user records and dashboard-heavy product use cases.",
+    tags: ["React", "TypeScript", "Dashboard"],
+    href: "https://v0-olatundeiyanu.vercel.app/work",
+    image: "/images/hbb.png",
+  },
+  {
+    title: "TrueMinds Frontend Deliverable",
+    blurb:
+      "Developed a polished frontend deliverable with reusable modules, responsive layouts, and a maintainable component structure for a workflow-driven product experience, using AI-assisted planning and iteration to reduce development friction.",
+    tags: ["Next.js", "Tailwind", "UI Systems"],
+    href: "https://v0-olatundeiyanu.vercel.app/work",
+    image: "/images/iyanu.png",
+  },
+  {
+    title: "Team Papa LMS Style Platform",
+    blurb:
+      "Implemented a learning platform style interface combining dashboard structure, content organization, and stateful user interactions, with frontend patterns applicable to products serving 100+ learners or internal users.",
+    tags: ["React", "LMS", "State"],
+    href: "https://v0-olatundeiyanu.vercel.app/work",
+    image: "/images/skm.png",
+  },
+];
+
+export const education = [
+  { title: "B.Sc. Pure & Applied Chemistry", org: "University of Lagos, Lagos, Nigeria", period: "2020 – 2024", note: "CGPA: 4.25/5.0" },
+  { title: "Diploma in Pharmacy", org: "University of Lagos, Lagos, Nigeria", period: "2018 – 2019" },
+  { title: "Secondary School Education (WASSCE)", org: "St. Thomas’ Secondary, Kano, Nigeria", period: "Sep 2012 – Jun 2018" },
+  { title: "Primary School Education", org: "Benin International School, Kano, Nigeria", period: "Sep 2006 – Aug 2012" },
+];
+
+export const certifications = [
+  "Responsive Web Design — freeCodeCamp",
+  "Winner, Prof. Alo Organic Chemistry Competition (2021)",
+];
+
+export const impact = [
+  {
+    org: "Y-Squared Tutorials",
+    role: "Founder & Lead Tutor",
+    location: "Lagos, Nigeria",
+    period: "2019 – Present",
+    logo: "/images/skm.png",
+    description:
+      "Y-Squared Tutorials is an academic initiative I founded to help secondary school students master Mathematics, Chemistry, and Biology. Although not tech-based, this work sharpened my ability to teach, mentor, and communicate complex ideas clearly.",
+    highlights: [
+      "🎓 100+ students mentored",
+      "✅ 30+ students gained admission into Nigerian universities (Medicine, Engineering, and Science)",
+      "👨‍🏫 Conducted 1-on-1 and group tutorials weekly for 6+ years",
+      "✍️ Created custom revision notes, WAEC/UTME strategies, and exam prep drills",
+    ],
+    focus: ["Mathematics", "Chemistry", "Biology", "WAEC Prep", "UTME Prep"],
+    quote: "Y-Squared wasn't just about academics — it was about helping young people believe in their potential.",
+    outcome: "Transforming academic performance and building confidence in STEM subjects",
+  },
+  {
+    org: "Street Kids Matter",
+    role: "Academic Tutor",
+    location: "Nigeria (Non-Governmental Organization)",
+    period: "Present",
+    logo: "/images/skm.png",
+    description:
+      "Street Kids Matter (SKM) is a highly respected NGO dedicated to educating street-involved children. I work as an academic tutor, focusing on rebuilding academic confidence through storytelling and visual aids in basic sciences. My focus is on helping these children become academically ready for school, ensuring they don't fall behind even with their challenging circumstances. This work is under the guidance and leadership of Mrs. Ajibola Malakiu.",
+    highlights: [
+      "🧬 Simplified science concepts for underprivileged youth",
+      "🎥 Used sketches, charts, and analogies to overcome educational gaps",
+      "💬 Built trust and engagement in safe learning environments",
+      "🌟 Helped children transition from fear to curiosity in learning",
+    ],
+    focus: ["Mathematics", "English", "History", "Languages", "National Development", "Basic Sciences"],
+    quote: "Teaching here reminded me that education is not a privilege — it's a lifeline.",
+    outcome: "Providing hope and educational opportunities to street-involved children, under the guidance of Mrs. Ajibola Malakiu",
+    video: "https://youtu.be/pZRK0jCDuDM?si=EmIzoraw2p4ZWhS2",
+  },
+];
+
+export const impactStats = [
   { value: "100+", label: "Students Mentored" },
   { value: "30+", label: "University Admissions" },
   { value: "1,000+", label: "Tutorial Hours" },
   { value: "6+", label: "Years Teaching" },
+];
+
+export const blogPosts = [
+  { title: "Best Practices for React Performance", date: "January 10, 2026", excerpt: "Learn how to optimize your React applications for better speed and user experience.", tags: ["React", "Performance", "JavaScript"], slug: "react-performance" },
+  { title: "Building Accessible Web Applications", date: "January 2, 2026", excerpt: "A comprehensive guide to creating inclusive and accessible web experiences for all users.", tags: ["Accessibility", "Web Development", "Best Practices"], slug: "accessible-web" },
+  { title: "Getting Started with Next.js 16", date: "January 1, 2026", excerpt: "Explore the latest features and improvements in Next.js 16 for modern web development.", tags: ["Next.js", "React", "Web Development"], slug: "nextjs-16" },
+  { title: "From Chemical Reactions to Code: How Night Practice Changed My Life", date: "June 15, 2025", excerpt: "How my background in Chemistry shaped my discipline as a developer, and why late-night coding sessions became my path to growth.", tags: ["Personal Journey", "Career Transition", "Learning"], slug: "chemical-reactions-to-code" },
+  { title: "Solving Real Problems in Nigeria with Code — One App at a Time", date: "June 14, 2025", excerpt: "How software development is quietly transforming lives across Nigeria, from healthcare and education to transportation.", tags: ["Social Impact", "Nigeria", "Tech for Good"], slug: "solving-real-problems" },
+  { title: "Beyond Code — Teaching, Mentoring, and Nurturing Young Minds in Science", date: "June 13, 2025", excerpt: "How teaching science shaped my approach to development and why mentorship remains a core part of my journey.", tags: ["Education", "Mentorship", "Teaching"], slug: "beyond-code" },
+  { title: "Why I Still Teach: Building Young Scientists and Empowering the Streets", date: "June 5, 2025", excerpt: "My journey through Y-Squared Tutorials and Street Kids Matter, and why teaching remains central to who I am.", tags: ["Mentorship", "Education", "Impact"], slug: "why-i-still-teach" },
+  { title: "Understanding React Query in 10 Minutes", date: "May 20, 2025", excerpt: "A beginner-friendly breakdown of React Query and how it simplifies data fetching in modern React applications.", tags: ["Frontend", "React", "Data Fetching"], slug: "react-query" },
+  { title: "Deploying a Node.js App on Render", date: "May 15, 2025", excerpt: "Step-by-step guide to deploying your Node.js application on Render from local development to production.", tags: ["Deployment", "Node.js", "DevOps"], slug: "nodejs-render" },
+  { title: "Tailwind CSS Tips You Might Not Know", date: "May 10, 2025", excerpt: "Practical tricks and lesser-known features to level up your Tailwind CSS usage and write cleaner, faster styles.", tags: ["UI/UX", "CSS", "Productivity"], slug: "tailwind-tips" },
+];
+
+export const socials = [
+  { label: "GitHub", href: "https://github.com/olatundeolayemi" },
+  { label: "LinkedIn", href: "http://linkedin.com/in/olatunde-olayemi" },
+  { label: "Email", href: "mailto:olayemiiyanu193@gmail.com" },
+];
+
+export const contactLinks = [
+  { label: "WhatsApp", href: "https://wa.me/2347048669680", desc: "Chat on WhatsApp" },
+  { label: "LinkedIn", href: "http://linkedin.com/in/olatunde-olayemi", desc: "Connect professionally" },
+  { label: "GitHub", href: "https://github.com/olatundeolayemi", desc: "See the code" },
+  { label: "Gmail", href: "mailto:olayemiiyanu193@gmail.com", desc: "Send an email" },
 ];

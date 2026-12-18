@@ -1,18 +1,9 @@
 "use client";
-
 import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { ReactNode } from "react";
 
-export interface RevealProps {
-  children: ReactNode;
-  delay?: number;
-  y?: number;
-  className?: string;
-}
-
-export function Reveal({ children, delay = 0, y = 24, className }: RevealProps) {
+export function Reveal({ children, delay = 0, y = 24, className = "" }: { children: ReactNode; delay?: number; y?: number; className?: string }) {
   const reduce = useReducedMotion();
-
   return (
     <motion.div
       className={className}
